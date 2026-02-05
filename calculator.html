@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Root Calculator</title>
+    <style>
+        body {
+            font-family:Arial;
+            background:#f2f2f2
+        }
+        .box {
+            width : 250px;
+            background :white;
+            padding : 15px;
+            margin: 100px auto;
+            text-align: center;
+            border-radius : 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width : 90%;
+            padding :8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px;
+            margin : 5px;
+            cursor:pointer;
+        }
+        p{
+            font-family: bold;
+        }
+    </style>
+    </head>
+    
+    <body>
+        <div class="box">
+            <h3> Root Calculator </h3>
+            <input type ="number" id = "num"
+            placeholder="Enter Number">
+            <br>
+            <button onclick="square()">Square Root </button>
+            <button onclick="cube()"> Cube Root </button>
+            <p id = "result" > </p>
+        </div>
+        
+        <script>
+            function square(){
+                let n = 
+            document.getElementById("num").value;
+            document.getElementById("result").innerHTML=
+            "Square Root = "+Math.sqrt(n);
+            }
+            function cube(){
+                let n =
+            document.getElementById("num").value;
+            document.getElementById("result").innerHTML=
+            "Cube Root = "+Math.cbrt(n);
+            }
+        </script>
+    </body>
+</html>

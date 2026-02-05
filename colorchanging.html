@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Background Color Changer</title>
+    <style>
+        body{
+            height: 100;
+            display : flex;
+            justify-content: center ;
+            align-items: center ;
+            background-color: white ;
+            font-family: Arial,sans-serif;
+        }
+        button{
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background-color: black;
+            color: white;
+        }
+        button:hover{
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="changecolor()" > Change Background </button>
+    <script> 
+        function changecolor() {
+            var colors = ["red","white","pink","yellow","green","blue","purple"];
+            var randomcolor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomcolor;
+        }
+    </script>
+    
+</body>
+</html>

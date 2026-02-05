@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Async JavaScript – Coffee Shop ☕</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #6f4e37;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #6f4e37;
+      color: white;
+    }
+
+    button:hover {
+      background: #563628;
+    }
+
+    #output {
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>☕ Coffee Order Simulator </h1>
+
+  <button onclick="useSetTimeout()">setTimeout</button>
+  <button onclick="usePromise()">Promise</button>
+  <button onclick="useAsyncAwait()">Async / Await</button>
+
+  <div id="output"></div>
+
+  <script>
+    const output = document.getElementById("output");
+
+    // setTimeout → runs code after a delay
+    function useSetTimeout() {
+      output.innerHTML = "⏳ Making coffee...";
+      
+      setTimeout(() => {
+        output.innerHTML = "☕ Coffee is ready! (setTimeout)";
+      }, 2000);
+    }
+
+    // Promise → represents a task that will finish later
+    function makeCoffeePromise() {
+      return new Promise((resolve) => {
+        output.innerHTML = "⏳ Making coffee with Promise...";
+        
+        setTimeout(() => {
+          resolve("☕ Coffee is ready! (Promise)");
+        }, 2000);
+      });
+    }
+
+    function usePromise() {
+      makeCoffeePromise().then((result) => {
+        output.innerHTML = result;
+      });
+    }
+
+    // async → makes a function return a promise
+    // await → waits for a promise to finish
+    async function useAsyncAwait() {
+      output.innerHTML = "⏳ Making coffee with async/await...";
+      
+      let coffee = await makeCoffeePromise();
+      output.innerHTML = coffee + "😄";
+    }
+  </script>
+
+</body>
+</html>

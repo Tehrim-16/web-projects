@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>JSON Parsing (Beginner)</title>
+    <style>
+        body {
+            font-family: Arial,sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100h;
+        }
+        .card {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 4px 10px rgba (0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .info {
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            background: #4caf50;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #43a047;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2> User Details </h2>
+        <div class="info" id="output">
+            Click the button to load data
+        </div>
+        <button onclick="loadData()">JSON Data</button>
+    </div>
+    <script>
+        function loadData() {
+            let jsonData = `{
+            "name":"Tehrim Shaikh",
+            "age":20,
+            "email":"tehrim76@gmail.com",
+            "skills":["HTML","CSS","Javascript"]
+            }`;
+
+            let user=JSON.parse(jsonData);
+
+            document.getElementById("output").innerHTML=`
+            <b>NAME:</b> ${user.name} <br>
+            <b>Age:</b> ${user.age} <br>
+            <b>Email:</b> ${user.email} <br>
+            <b>Skills:</b> ${user.skills.join("  ")}`;
+        }
+    </script>
+</body>
+</html>

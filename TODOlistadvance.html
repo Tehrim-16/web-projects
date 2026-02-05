@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> Advance TO-DO list </title>
+    <style>
+        body{
+            font-family: arial ;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            height: 100vch;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .todo-box{
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        button{
+            padding: 8px;
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        li{
+            background: white;
+            padding:8px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+        }
+        .done{
+            text-decoration: line-through;
+            color: gray;
+        }
+        .actions button{
+            margin-left: 5px;
+            padding: 4px 6px;
+            font-size: 12px;
+        }
+        .delete{
+            background: red;
+        }
+        .done-btn{
+            background: green;
+        }
+    </style>
+</head>
+<body>
+    <div class = "todo-box">
+        <h2> TO-DO List </h2>
+        <input type = "text" id="taskinput" placeholder="Enter task">
+        <button onclick="addtask()">Add</button>
+        <ul id="tasklist"></ul>
+    </div>
+    <script>
+        function addtask(){
+            let task = document.getElementById("taskinput").value;
+            if (task ===""){
+                alert("Please enter a task");
+                return;
+            }
+            let li = document.createElement("li");
+            let span = document.createElement("span");
+            span.innerText=task;
+            let actions = document.createElement("div");
+            actions.className = "actions";
+            let doneBtn = document.createElement("button");
+            doneBtn.innerText="done";
+            doneBtn.className="done-btn";
+            doneBtn.onclick=function() {
+                span.classList.toggle("done");
+            };
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerText="delete";
+            deleteBtn.className="delete";
+            deleteBtn.onclick=function() {
+                li.remove();
+            };
+            actions.appendChild(doneBtn);
+            actions.appendChild(deleteBtn);
+
+            li.appendChild(span);
+            li.appendChild(actions);
+            document.getElementById("tasklist").appendChild(li);
+            document.getElementById("taskinput").value="";
+        }
+    </script>
+    
+</body>
+</html>

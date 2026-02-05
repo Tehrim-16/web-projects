@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> OTP generator </title>
+    <style>
+        body{
+            font-family: arial;
+            text-align: center ;
+            margin-top: 100px ;
+        }
+        button{
+            padding: 10px 30px ;
+            font-size: 15px ;
+            cursor: pointer ;
+            margin-top: 10px ;
+        }
+        .otp{
+            font-size: 50px ;
+            margin : 10px ;
+            font-weight: bold ;
+            color: green ;
+        }
+        h3{
+            padding: 10px;
+            margin: 10px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h3> OTP Generator </h3>
+    <div class = "OTP" id = "otp"> __ __ __ __ </div>
+
+    <button onclick="generateOTP()"> Generate OTP </button>
+    <script> 
+        function generateOTP() {
+            var otp = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById("otp").innerText = otp;
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Simple Analog Clock</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: white;
+        }
+
+        .clock {
+            width: 200px;
+            height: 200px;
+            border: 8px solid black;
+            border-radius: 50%;
+            position: relative;
+            background: white;
+        }
+
+        .hand {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0%;
+            transform: translateY(-50%) rotate(90deg);
+            background: black;
+        }
+
+        .hour {
+            width: 35%;
+            height: 4px;
+        }
+
+        .minute {
+            width: 45%;
+            height: 3px;
+        }
+
+        .second {
+            width: 50%;
+            height: 2px;
+            background: red;
+        }
+
+        .center {
+            width: 10px;
+            height: 10px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock">
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+        <div class="center"></div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours() % 12;
+
+            const secondDeg = seconds * 6;
+            const minuteDeg = minutes * 6;
+            const hourDeg = hours * 30 + minutes * 0.5;
+
+            document.getElementById("second").style.transform =
+                `translateY(-50%) rotate(${secondDeg}deg)`;
+
+            document.getElementById("minute").style.transform =
+                `translateY(-50%) rotate(${minuteDeg}deg)`;
+
+            document.getElementById("hour").style.transform =
+                `translateY(-50%) rotate(${hourDeg}deg)`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

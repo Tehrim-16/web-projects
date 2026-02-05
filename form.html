@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> Registration Form </title>
+    <style>
+        body {
+            font-family: Arial , sans-serif;
+            background-color: #e6f2ff;
+        }
+        .form-box {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            margin: 80px auto;
+            border-radius: 8px ;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100px;
+            padding: 10px;
+            margin: 6px 0 12px 0;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+        input[type="radio"] {
+            width: auto;
+        }
+        .btn {
+            width: 100px ;
+            padding: 10px;
+            background-color: lightgreen;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2> Registeration Form</h2>
+        <form>
+            <label> Full Name</label>
+            <input type="text" placeholder="Enter Your Name">
+            <br>
+            <label>Email</label>
+            <input type="label" placeholder="Enter your Email">
+            <br>
+            <label>Password</label>
+            <input type="password" placeholder="Enter Your Password">
+            <br>
+            <label>Gender</label>
+            <br>
+            <input type="radio" name="Gender"> Male
+            <input type="radio" name="Gender"> Female 
+            <br>
+            <br>
+
+            <label>Course</label>
+            <select>
+                <option>Select Course</option>
+
+                <option>Computer Department</option>
+                <option>IT Department</option>
+                <option>ENTC Department</option>
+                <option>Mechanical Department</option>
+            </select>
+            <input type="submit" value="Register" class="btn">
+        </form>
+    </div>
+    
+</body>
+</html>

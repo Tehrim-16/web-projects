@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title> Form Validation </title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+        .form-box {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 5px;
+        }
+        input{
+            width: 100%;
+            padding: 8px ;
+            margin: 8px 0;
+        }
+        button{
+            width: 100%;
+            padding: 8px;
+            background: lightgreen;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            font-size: 14px ;
+        }
+        .success {
+            color: green;
+            text-align: center ;
+        }
+    </style>
+</head>
+<body>
+    <div class ="form-box">
+        <h2> Registration Form </h2>
+        <form onsubmit="return validateform()">
+            <input type="text" id="name" placeholder="Enter name">
+            <span class = "error" id="nameError"> </span>
+
+            <input type="text" id="email" placeholder="Enter Email">
+            <span class="error" id="emailError"> </span>
+
+            <input type="password" id="password" placeholder="Enter password">
+            <span class="error" id="passwordError"> </span>
+            
+            <button type="submit"> Submit </button>
+        </form>
+        <p class="success" id="successMsg"></p>
+    </div>
+    
+    <script> 
+        function validateform() {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            document.getElementById("nameError").innerHTML="";
+            document.getElementById("emailError").innerHTML="";
+            document.getElementById("passwordError").innerHTML="";
+            document.getElementById("successMsg").innerHTML="";
+
+            if (name == ""){
+                document.getElementById("nameError").innerHTML="Name is Required";
+                return false;
+            }
+            if (email == "") {
+                document.getElementById("emailError").innerHTML="Email is Required";
+                return false;
+            }
+            if ( password.length < 6 ) {
+                document.getElementById("passwordError").innerHTML=" Password must be atleast six characters";
+                return false;
+            }
+            document.getElementById("successMsg").innerHTML="Form submitted succesfully";
+            return false;               
+        }
+    </script>
+</body>
+</html>

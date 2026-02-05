@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Web Storage Demo</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box{
+            background:white;
+            padding: 20px;
+            width: 320px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        #output{
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Storage</h2>
+        <input type="text" id="username" placeholder="Enter Your Name">
+        <div>
+            <button onclick="saveLocal()">Local Storage</button>
+            <button onclick="saveSession()">SessionStorage</button>
+            <button onclick="saveCookie()">Cookie</button>
+        </div>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        function saveLocal() {
+            let name = document.getElementById("username").value;
+            localStorage.setItem("user",name);
+
+            document.getElementById("output").innerText="Saved in LocalStorage:" + localStorage.getItem("user");
+        }
+        function saveSession() {
+            let name=document.getElementById("username").value;
+            sessionStorage.setItem("user",name);
+
+            document.getElementById("output").innerText="Saved in SessionStorage: "+sessionStorage.getItem("user");
+        }
+        function saveCookie() {
+            let name = document.getElementById("username").value;
+            document.cookie="user="+name;
+
+            document.getElementById("output").innerText="Saved in Cookie:" + name;
+        }
+    </script>
+</body>
+</html>
